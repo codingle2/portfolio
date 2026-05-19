@@ -1,0 +1,9 @@
+import { createApp } from 'vue'
+import App from './App.vue'
+
+// 전역 CSS 임포트
+import './assets/global.css'
+
+const app = createApp(App)
+
+app.mount('#app')

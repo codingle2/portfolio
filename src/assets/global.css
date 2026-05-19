@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+/* 공통 초기화 및 커서 숨김 */
+* {
+  cursor: none !important;
+  box-sizing: border-box;
+}
+
+/* 1. 웹킷 기반 브라우저 (크롬, 사파리, 최신 엣지)의 스크롤바 숨김 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 2. 파이어폭스 및 구형 IE 브라우저의 스크롤바 숨김 */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  color: #fff;
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
+  -ms-overflow-style: none; /* 인터넷 익스플로러, 구형 엣지 */
+  scrollbar-width: none; /* 파이어폭스 */
+}
+
+/* 유틸리티: 씬(Scene) 공통 규격 */
+.scene {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1500px;
+}
+
+/* 유틸리티: 마그네틱 버튼 공통 */
+.magnetic-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.3rem;
+  padding: 20px;
+  outline: none;
+}
+.btn-line {
+  width: 100%;
+  height: 1px;
+  background: #fff;
+  margin-top: 8px;
+  transform: scaleX(0.3);
+  transition: transform 0.4s ease;
+  transform-origin: left;
+}
+.magnetic-btn:hover .btn-line {
+  transform: scaleX(1);
+}
