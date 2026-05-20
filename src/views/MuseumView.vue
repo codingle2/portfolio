@@ -55,12 +55,13 @@ const attachMagneticEffect = () => {
   magnets.forEach((btn) => {
     // 💡 HTMLButtonElement나 HTMLElement로 타입을 단언(Assertion)해 줍니다.
     const element = btn as HTMLElement
-    
-    element.addEventListener('mousemove', (e: MouseEvent) => { // ✅ any 대신 MouseEvent 지정
+
+    element.addEventListener('mousemove', (e: MouseEvent) => {
+      // ✅ any 대신 MouseEvent 지정
       const rect = element.getBoundingClientRect()
       const x = e.clientX - rect.left - rect.width / 2
       const y = e.clientY - rect.top - rect.height / 2
-      
+
       gsap.to(element, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: 'power2.out' })
       gsap.to('.custom-cursor-follower', {
         scale: 2,
@@ -68,7 +69,7 @@ const attachMagneticEffect = () => {
         duration: 0.2,
       })
     })
-    
+
     element.addEventListener('mouseleave', () => {
       gsap.to(element, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' })
       gsap.to('.custom-cursor-follower', {

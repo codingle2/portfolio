@@ -4,11 +4,7 @@
       <div class="art-visual">
         <span class="artwork-num">No. {{ number }}</span>
         <div class="img-box">
-          <img
-            :src="imageSrc"
-            :alt="imageAlt"
-            class="parallax-img"
-          />
+          <img :src="imageSrc" :alt="imageAlt" class="parallax-img" />
           <div class="img-overlay">VIEW PROJECT</div>
         </div>
       </div>
@@ -16,7 +12,7 @@
         <p class="art-category">{{ category }}</p>
         <h2 class="art-title">{{ title }}</h2>
         <div class="art-desc-box">
-          <p style="white-space: pre-line;">{{ description }}</p>
+          <p style="white-space: pre-line">{{ description }}</p>
           <ul class="tech-tags">
             <li v-for="(tag, index) in techTags" :key="index">{{ tag }}</li>
           </ul>
@@ -30,32 +26,32 @@
 defineProps({
   number: {
     type: [String, Number],
-    required: true
+    required: true,
   },
   imageSrc: {
     type: String,
-    required: true
+    required: true,
   },
   imageAlt: {
     type: String,
-    default: 'Project Image'
+    default: 'Project Image',
   },
   category: {
     type: String,
-    required: true
+    required: true,
   },
   title: {
     type: String,
-    required: true
+    required: true,
   },
   description: {
     type: String,
-    required: true
+    required: true,
   },
   techTags: {
     type: Array,
-    default: () => []
-  }
+    default: () => [],
+  },
 })
 </script>
 
@@ -94,7 +90,7 @@ defineProps({
 .img-box {
   position: relative;
   width: 100%;
-  height: 60vh; 
+  height: 60vh;
   overflow: hidden;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
