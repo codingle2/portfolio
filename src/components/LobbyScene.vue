@@ -2,11 +2,11 @@
   <section class="scene intro-scene">
     <div class="intro-overlay"></div>
     <div class="profile-bg-wrapper" ref="profileWrapperRef">
-      <img src="../assets/imgs/profile.webp" alt="Lee Won Hyung" class="profile-img" />
+      <img src="/imgs/profile.webp" alt="Lee Won Hyung" class="profile-img" />
     </div>
     <div class="intro-title-box">
       <h1 class="giant-name">WON HYUNG</h1>
-      <p class="sub-title">Frontend DEVELOPER &</p>
+      <p class="sub-title">Frontend DEVELOPER & Product Manager</p>
     </div>
     <button class="magnetic-btn enter-btn" @click="$emit('enter')">
       <span class="btn-text">ENTER PORTFOLIO</span>

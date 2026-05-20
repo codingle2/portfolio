@@ -26,7 +26,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 // Components
-import CustomCursor from '@/components/CustomCursor.vue'
+import CustomCursor from '@/ui/CustomCursor.vue'
 import LobbyScene from '@/components/LobbyScene.vue'
 import CinematicScene from '@/components/CinematicScene.vue'
 import GalleryScene from '@/components/GalleryScene.vue'
@@ -53,19 +53,24 @@ const updateProgress = () => {
 const attachMagneticEffect = () => {
   const magnets = document.querySelectorAll('.magnetic-btn')
   magnets.forEach((btn) => {
-    btn.addEventListener('mousemove', (e: any) => {
-      const rect = btn.getBoundingClientRect()
+    // 💡 HTMLButtonElement나 HTMLElement로 타입을 단언(Assertion)해 줍니다.
+    const element = btn as HTMLElement
+    
+    element.addEventListener('mousemove', (e: MouseEvent) => { // ✅ any 대신 MouseEvent 지정
+      const rect = element.getBoundingClientRect()
       const x = e.clientX - rect.left - rect.width / 2
       const y = e.clientY - rect.top - rect.height / 2
-      gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: 'power2.out' })
+      
+      gsap.to(element, { x: x * 0.3, y: y * 0.3, duration: 0.4, ease: 'power2.out' })
       gsap.to('.custom-cursor-follower', {
         scale: 2,
         backgroundColor: 'rgba(255,255,255,0.1)',
         duration: 0.2,
       })
     })
-    btn.addEventListener('mouseleave', () => {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' })
+    
+    element.addEventListener('mouseleave', () => {
+      gsap.to(element, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.3)' })
       gsap.to('.custom-cursor-follower', {
         scale: 1,
         backgroundColor: 'transparent',

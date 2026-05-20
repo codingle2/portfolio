@@ -1,8 +1,8 @@
 <template>
   <div class="cinematic-scene">
     <div class="cinematic-text-box">
-      <p class="pre-text-line">프론트엔드 엔지니어링,</p>
-      <p class="pre-text-line">그것을 예술의 경지로 끌어올리다.</p>
+      <p class="pre-text-line">안녕하세요.</p>
+      <p class="pre-text-line">프론트 엔드 개발자 이원형입니다.</p>
       <p class="pre-text-line eng-line">THE PORTFOLIO BEGINS</p>
     </div>
   </div>
