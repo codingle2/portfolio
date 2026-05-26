@@ -27,35 +27,23 @@
   />
 
   <ArtworkScene2
-    v-for="item in projects2"
-    :key="item.id"
-    :leftNumber="item.leftNumber"
-    :leftCategory="item.leftCategory"
-    :leftTitle="item.leftTitle"
-    :imageSrc1="item.imageSrc1"
-    :imageAlt1="item.imageAlt1"
-    :rightNumber="item.rightNumber"
-    :rightCategory="item.rightCategory"
-    :rightTitle="item.rightTitle"
-    :imageSrc2="item.imageSrc2"
-    :imageAlt2="item.imageAlt2"
-    @clickLeft="
-      openModal({
-        title: item.leftTitle,
-        category: item.leftCategory,
-        imageSrc: item.imageSrc1,
-        imageAlt: item.imageAlt1,
-      })
-    "
-    @clickRight="
-      openModal({
-        title: item.rightTitle,
-        category: item.rightCategory,
-        imageSrc: item.imageSrc2,
-        imageAlt: item.imageAlt2,
-      })
-    "
-  />
+  v-for="item in projects2"
+  :key="item.id"
+  :leftNumber="item.leftProject.number"
+  :leftCategory="item.leftProject.category"
+  :leftTitle="item.leftProject.title"
+  :imageSrc1="item.leftProject.imageSrc"
+  :imageAlt1="item.leftProject.imageAlt"
+
+  :rightNumber="item.rightProject.number"
+  :rightCategory="item.rightProject.category"
+  :rightTitle="item.rightProject.title"
+  :imageSrc2="item.rightProject.imageSrc"
+  :imageAlt2="item.rightProject.imageAlt"
+
+  @clickLeft="openModal(item.leftProject)"
+  @clickRight="openModal(item.rightProject)"
+/>
   <ProjectModal :isOpen="isModalOpen" :project="selectedProject" @close="isModalOpen = false" />
 </template>
 <script setup lang="ts">
@@ -142,18 +130,54 @@ const projects = [
 const projects2 = [
   {
     id: 4,
-    leftNumber: '04',
-    leftCategory: 'Desktop 일정관리',
-    leftTitle: 'Mooda(개발중)',
-    imageSrc1:
-      'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1200',
-    imageAlt1: 'Mooda Project Thumbnail',
 
-    rightNumber: '05',
-    rightCategory: 'AI 이삿짐 견적 서비스',
-    rightTitle: 'Fit Truck(개발중)',
-    imageSrc2: '/imgs/issajjim.webp',
-    imageAlt2: 'issajjim Project Thumbnail',
+    leftProject: {
+      number: '04',
+      category: 'Desktop 일정관리',
+      title: 'Mooda(개발중)',
+      imageSrc:
+        'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=1200',
+      imageAlt: 'Mooda Project Thumbnail',
+      description: `생산성과 목표 관리를 극대화하기 위해 설계된 크로스 플랫폼 일정 관리 프로젝트입니다.
+
+        🖥️ Desktop App 기반 아키텍처 설계
+        Vue와 Electron을 활용하여 Desktop Application을 구현하였으며, 유지보수성과 확장성을 고려한 폴더 구조 아키텍처를 설계했습니다.
+
+        ♻️ 공통 컴포넌트 & 재사용성 중심 개발
+        공통 UI 컴포넌트와 상태 관리 구조를 기반으로 코드 재사용성과 개발 효율성을 높였으며, 디자인 시스템 기반의 구조화를 진행했습니다.
+
+        📅 Goal · Milestone 기반 일정 관리
+        단순한 TodoList를 넘어 Goal, 기간, Milestone 기반의 목표 관리 시스템을 설계하고 있으며 다양한 커스텀 기능과 인터랙션 UI를 적용할 예정입니다.
+
+        ⚙️ 멀티 플랫폼 확장 예정
+        서버는 NestJS 기반으로 구현 예정이며, 모바일 앱은 Flutter를 활용하여 크로스 플랫폼 환경까지 확장할 계획입니다.`,
+      techTags: ['Vue', 'Electron', 'node.js', 'nest.js', 'flutter'],
+      date: '2026년 3월 ~ 진행중',
+      teamSize: ['1인 개발', '프론트엔드 개발', '백엔드 개발', '데스크탑 개발', '앱 개발'],
+      github: 'https://github.com/orgs/ProjectMooda/repositories'
+    },
+
+    rightProject: {
+      number: '05',
+      category: 'AI 이삿짐 견적 서비스',
+      title: 'Fit Truck(개발중)',
+      imageSrc: '/imgs/issajjim.webp',
+      imageAlt: 'issajjim Project Thumbnail',
+      description: `AI 기반으로 이삿짐을 분석하고 최적의 이사 견적을 제공하는 스마트 이사 견적 플랫폼입니다.
+
+      📦 AI 기반 이사 견적 산출
+      사용자가 집 사진을 업로드하면 AI가 가구와 짐의 종류 및 부피를 분석하여 필요한 트럭 개수를 자동으로 산출합니다.
+
+      🧠 3D 적재 시뮬레이션
+      3D 시뮬레이션 기술을 통해 가구가 트럭 내부에 어떻게 배치되는지 시각적으로 확인할 수 있어 적재 효율과 공간 활용도를 높였습니다.
+
+      💰 최저가 업체 매칭 (구현 예정)
+      견적 생성 완료 후 이사 업체별 예상 견적을 비교 제공하며, 사용자는 원하는 업체와 채팅을 통해 최종 견적을 조율할 수 있습니다.`,
+      techTags: ['Flutter', 'riverpod', 'AI'],
+      date: '2026년 5월 ~ 진행중',
+      teamSize: ['6인 팀', '프론트엔드 개발', '앱 개발', 'Api 연결'],
+      github: 'https://github.com/orgs/FitTruck/repositories'
+    },
   },
 ]
 </script>
